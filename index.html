@@ -79,9 +79,29 @@
 <h2>Эксперимент</h2>
 <p class="work">Вариация на тему картины Василия Кандинского «Небесная лазурь»</p>
 <p class="who">А что, если они и правда поплыли? Одно существо оживает и под «Аквариум» дописывает картину — а остальные просыпаются от его прикосновения.</p>
-<video controls playsinline preload="none" width="920" height="802" poster="video/eksperiment-nebesnaya-lazur.jpg" src="video/eksperiment-nebesnaya-lazur.mp4"></video>
+<video controls playsinline preload="none" width="1920" height="1080" poster="video/eksperiment-nebesnaya-lazur-full.jpg" src="video/eksperiment-nebesnaya-lazur-full.mp4"></video>
+<p class="credit"><a class="vswap" href="video/eksperiment-nebesnaya-lazur.mp4" data-a="video/eksperiment-nebesnaya-lazur-full.mp4|video/eksperiment-nebesnaya-lazur-full.jpg|1920|1080|Полное видео (49 МБ)" data-b="video/eksperiment-nebesnaya-lazur.mp4|video/eksperiment-nebesnaya-lazur.jpg|920|802|Ужатое видео (11 МБ) — если интернет медленный">Ужатое видео (11 МБ) — если интернет медленный</a></p>
 <p class="credit">Видео сделано с помощью нейросети · Видео: CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_07_Aquarium.ogg">источник музыки</a></p>
 </section>
+<script>
+document.querySelectorAll('.vswap').forEach(function (b) {
+  var small = false;
+  b.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    var vid = b.closest('section').querySelector('video');
+    var t = vid.currentTime, playing = !vid.paused;
+    small = !small;
+    var now = (small ? b.dataset.b : b.dataset.a).split('|'), other = (small ? b.dataset.a : b.dataset.b).split('|');
+    if (t > 0) {
+      vid.preload = 'auto';
+      vid.addEventListener('loadedmetadata', function () { vid.currentTime = t; if (playing) vid.play(); }, { once: true });
+    }
+    vid.poster = now[1]; vid.width = now[2]; vid.height = now[3]; vid.src = now[0];
+    b.href = other[0]; b.textContent = other[4];
+    vid.load();
+  });
+});
+</script>
 </div>
 </main>
 </body>
