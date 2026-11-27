@@ -21,6 +21,7 @@ blockquote { margin: 0 0 28px; padding: 12px 16px; border-left: 4px solid var(--
 .piece .credit { margin: 0; font-family: "Nunito", "Segoe UI", sans-serif; font-size: 13px; color: var(--ink-soft); }
 .piece .credit a, .piece .other a { color: var(--rider); }
 .piece .other { margin: 6px 0 0; font-family: "Nunito", "Segoe UI", sans-serif; font-size: 13px; color: var(--ink-soft); }
+.piece video { display: block; width: 100%; height: auto; margin: 12px 0 6px; border-radius: 4px; background: #e2ddd1; }
 .spread { margin: 0 0 40px; }
 .spread > h2 { font-family: "Nunito", "Segoe UI", sans-serif; font-size: 16px; color: var(--ink-soft);
   font-weight: 600; margin: 0 0 8px; }
